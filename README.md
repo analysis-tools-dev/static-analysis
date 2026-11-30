@@ -1074,6 +1074,8 @@ A ktfmt IntelliJ plugin is available from the plugin repository. To install it, 
 
 - [PHPStan](https://phpstan.org) — PHP Static Analysis Tool - discover bugs in your code without running it!
 
+- [Progpilot](https://github.com/designsecurity/progpilot) — A static analysis tool for security purposes.
+
 - [Psalm](https://psalm.dev) — Static analysis tool for finding type errors in PHP applications.
 
 - [rector](https://getrector.org) — Instant Upgrades and Automated Refactoring of any PHP 5.3+ code. It upgrades your code for PHP 7.4, 8.0 and beyond. Rector promises a low false-positive rate because it looks for narrowly defined AST (abstract syntax tree) patterns.  The main use-case are tackling technical debt in your legacy code and removing dead code. Rector provides a set of special rules for Symfony, Doctrine, PHPUnit, and many more.
@@ -1178,10 +1180,6 @@ A ktfmt IntelliJ plugin is available from the plugin repository. To install it, 
 
 
 - **phpsa** :warning: — Static analysis tool for PHP.
-
-
-
-- **Progpilot** :warning: — A static analysis tool for security purposes.
 
 
 
@@ -1666,8 +1664,6 @@ It removes a feature of a dependency and then compiles the project to see if it 
 
 - [Bytebase](https://www.bytebase.com) — Database DevSecOps platform with a built-in SQL Review engine that lints schema migrations and queries against 100+ configurable rules — naming conventions, anti-patterns, and safety checks — across MySQL, PostgreSQL, Oracle, SQL Server, Snowflake, and more.
 
-- [dbcritic](https://github.com/channable/dbcritic) — dbcritic finds problems in a database schema, such as a missing primary key constraint in a table.
-
 - [holistic](https://holistic.dev/) — More than 1,300 rules to analyze SQL queries. Takes an SQL schema definition and the query source code to generate improvement recommendations. Detects code smells, unused indexes, unused tables, views, materialized views, and more.
 
 - [pgspot](https://github.com/timescale/pgspot) — Spot vulnerabilities in postgres extension scripts. Finds unsafe search_path usage and unsafe object creation in PostgreSQL extension scripts or any other PostgreSQL SQL code.
@@ -1688,6 +1684,10 @@ It removes a feature of a dependency and then compiles the project to see if it 
 
 <details>
 <summary>Show Deprecated</summary>
+
+- **dbcritic** :warning: — dbcritic finds problems in a database schema, such as a missing primary key constraint in a table.
+
+
 
 - **sleek** :warning: — Sleek is a CLI tool for formatting SQL.  It helps you maintain a consistent style across your SQL code, enhancing readability and productivity. The heavy lifting is done by the sqlformat crate.
 
@@ -1970,8 +1970,6 @@ It supports multiple languages and is designed to be extensible, allowing you to
 
 - [diesel-guard](https://github.com/ayarotsky/diesel-guard) — Linter for dangerous Postgres migration patterns in Diesel and SQLx. Prevents downtime caused by unsafe schema changes.
 
-- [dotnet-format](https://github.com/dotnet/format) — A code formatter for .NET. Preferences will be read from an `.editorconfig` file, if present, otherwise a default set of preferences will be used. At this time dotnet-format is able to format C# and Visual Basic projects with a subset of supported `.editorconfig` options.
-
 - [Embold](https://embold.io) :copyright: — Intelligent software analytics platform that identifies design issues, code issues, duplication and metrics. Supports Java, C, C++, C#, JavaScript, TypeScript, Python, Go, Kotlin and more.
 
 - [emerge](https://github.com/glato/emerge) — Emerge is a source code and dependency visualizer that can be used to gather insights about source code structure, metrics, dependencies and complexity of software projects. After scanning the source code of a project it provides you an interactive web interface to explore and analyze your project by using graph structures.
@@ -2088,8 +2086,6 @@ orchestration to ensure zero breaking changes. Specialized for React, Next.js, a
 - [Rev-dep](https://github.com/jayu/rev-dep) — Dependency analysis and optimization toolkit for modern JavaScript and TypeScript projects. Trace imports, identify circular dependencies, find unused code, clean node modules.
 
 - [RIPS](https://www.ripstech.com) :copyright: — A static source code analyser for vulnerabilities in PHP scripts.
-
-- [Roslyn Analyzers](https://github.com/dotnet/roslyn-analyzers) — Roslyn-based implementation of FxCop analyzers.
 
 - [SafeQL](https://safeql.dev) — Validate and auto-generate TypeScript types from raw SQL queries in PostgreSQL. SafeQL is an ESLint plugin for writing SQL queries in a type-safe way.
 
@@ -2221,6 +2217,10 @@ orchestration to ensure zero breaking changes. Specialized for React, Next.js, a
 
 
 
+- **dotnet-format** :warning: — A code formatter for .NET. Preferences will be read from an `.editorconfig` file, if present, otherwise a default set of preferences will be used. At this time dotnet-format is able to format C# and Visual Basic projects with a subset of supported `.editorconfig` options.
+
+
+
 - **ezno** :warning: — A JavaScript compiler and TypeScript checker written in Rust with a focus on static analysis and runtime performance. Ezno's type checker is built from scratch.  The checker is fully compatible with TypeScript type annotations and can work without any type annotations at all.
 
 
@@ -2254,6 +2254,10 @@ orchestration to ensure zero breaking changes. Specialized for React, Next.js, a
 
 
 - **Refactoring Essentials** :warning: — The free Visual Studio 2015 extension for C# and VB.NET refactorings, including code best practice analyzers.
+
+
+
+- **Roslyn Analyzers** :warning: — Roslyn-based implementation of FxCop analyzers.
 
 
 
@@ -2542,6 +2546,8 @@ Loading address: binbloom can parse a raw binary firmware and determine its load
 
 - [cookstyle](https://docs.chef.io/workstation/cookstyle/) — Cookstyle is a linting tool based on the RuboCop Ruby linting tool for Chef cookbooks.
 
+- [foodcritic](http://www.foodcritic.io) — A lint tool that checks Chef cookbooks for common problems.
+
 - [kics](https://kics.io/) — Find security vulnerabilities, compliance issues, and infrastructure misconfigurations in your infrastructure-as-code. Supports Terraform, Kubernetes, Docker, AWS CloudFormation and Ansible
 
 - [metadata-json-lint](https://github.com/voxpupuli/metadata-json-lint) — Tool to check the validity of Puppet metadata.json files.
@@ -2564,10 +2570,6 @@ Loading address: binbloom can parse a raw binary firmware and determine its load
 
 
 - **cfn_nag** :warning: — A linter for AWS CloudFormation templates.
-
-
-
-- **foodcritic** :warning: — A lint tool that checks Chef cookbooks for common problems.
 
 
 
