@@ -1,0 +1,16 @@
+name: AI Guard
+categories:
+  - linter
+tags:
+  - ai-generated-code
+  - ci
+  - javascript
+  - nodejs
+  - security
+  - typescript
+license: MIT License
+types:
+  - cli
+source: "https://github.com/ai-guard-dev/eslint-plugin-ai-guard"
+homepage: "https://getaiguard.dev"
+description: ESLint plugin and CLI for problems common in AI-generated JavaScript and TypeScript, such as floating promises, empty catch blocks, hardcoded secrets, SQL built from strings, routes without auth middleware, placeholder implementations and tests that cannot fail. Also reports changes that weaken checks, such as skipped tests or lowered coverage, and outputs SARIF for GitHub Code Scanning. Rules also run in Oxlint.
