@@ -10025,26 +10025,23 @@
     "categories": [
       "linter"
     ],
-    "languages": [
-      "groovy",
-      "java",
-      "kotlin",
-      "scala"
+    "languages": [],
+    "other": [
+      "binary"
     ],
-    "other": [],
     "licenses": [
-      "Apache License 2.0"
+      "proprietary"
     ],
     "types": [
-      "cli"
+      "gui"
     ],
-    "homepage": "https://github.com/cuplv/hopper",
-    "source": "https://github.com/cuplv/hopper",
+    "homepage": "https://www.hopperapp.com/",
+    "source": null,
     "pricing": null,
     "plans": null,
-    "description": "A static analysis tool written in scala for languages that run on JVM.",
+    "description": "macOS and Linux reverse engineering tool that lets you disassemble, decompile and debug applications. Hopper displays the code using different representations, e.g. the Control Flow Graph, and the pseudo-code of a procedure. Supports Apple Silicon.",
     "discussion": null,
-    "deprecated": true,
+    "deprecated": null,
     "resources": null,
     "reviews": null,
     "demos": null,
@@ -19631,24 +19628,31 @@
       "linter"
     ],
     "languages": [
+      "dart",
       "go",
+      "java",
+      "javascript",
+      "php",
       "python",
       "typescript"
     ],
     "other": [
+      "ai-generated-code",
+      "ci",
+      "dockerfile",
       "security"
     ],
     "licenses": [
-      "Apache 2.0"
+      "Apache License 2.0"
     ],
     "types": [
       "cli"
     ],
-    "homepage": "https://github.com/duriantaco/skylos",
+    "homepage": "https://skylos.dev",
     "source": "https://github.com/duriantaco/skylos",
     "pricing": null,
     "plans": null,
-    "description": "Dead code detection, security scanning, secrets detection, and code quality analysis for Python, TypeScript, and Go. Framework-aware analysis with 98% recall. Includes CI/CD GitHub Action, VS Code extension, and MCP server for AI agent integration.",
+    "description": "Open-source PR gate that checks what AI coding agents changed before merge: deleted or skipped tests, packages that do not exist, security bugs, secrets, vulnerable dependencies, quality regressions and dead code. Deepest in Python, TypeScript/JavaScript and Java. Go, PHP and Dart get dead-code and security checks. Checks GitHub Actions, GitLab CI and Dockerfiles too. Runs locally without an account. GitHub Action, agent hooks for Claude Code, Codex and Cursor, VS Code extension and MCP server.",
     "discussion": null,
     "deprecated": null,
     "resources": null,
