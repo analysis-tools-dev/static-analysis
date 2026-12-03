@@ -165,6 +165,39 @@
     "demos": null,
     "wrapper": null
   },
+  "ai-guard": {
+    "name": "AI Guard",
+    "categories": [
+      "linter"
+    ],
+    "languages": [
+      "javascript",
+      "typescript"
+    ],
+    "other": [
+      "ai-generated-code",
+      "ci",
+      "nodejs",
+      "security"
+    ],
+    "licenses": [
+      "MIT License"
+    ],
+    "types": [
+      "cli"
+    ],
+    "homepage": "https://getaiguard.dev",
+    "source": "https://github.com/ai-guard-dev/eslint-plugin-ai-guard",
+    "pricing": null,
+    "plans": null,
+    "description": "ESLint plugin and CLI for problems common in AI-generated JavaScript and TypeScript, such as floating promises, empty catch blocks, hardcoded secrets, SQL built from strings, routes without auth middleware, placeholder implementations and tests that cannot fail. Also reports changes that weaken checks, such as skipped tests or lowered coverage, and outputs SARIF for GitHub Code Scanning. Rules also run in Oxlint.",
+    "discussion": null,
+    "deprecated": null,
+    "resources": null,
+    "reviews": null,
+    "demos": null,
+    "wrapper": null
+  },
   "ale": {
     "name": "ale",
     "categories": [
@@ -5450,7 +5483,7 @@
     "plans": null,
     "description": "Design by contract for Python. Write bug-free code.  By adding a few decorators to your code, you get for free tests, static analysis, formal verification, and much more.",
     "discussion": null,
-    "deprecated": null,
+    "deprecated": true,
     "resources": null,
     "reviews": null,
     "demos": null,
@@ -8045,7 +8078,7 @@
     "plans": null,
     "description": "A lint tool that checks Chef cookbooks for common problems.",
     "discussion": null,
-    "deprecated": null,
+    "deprecated": true,
     "resources": null,
     "reviews": null,
     "demos": null,

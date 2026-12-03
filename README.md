@@ -1241,8 +1241,6 @@ It uses the pycodestyle utility to determine what parts of the code needs to be 
 
 - [Black](https://black.readthedocs.io/en/stable) — The uncompromising Python code formatter.
 
-- [deal](https://deal.readthedocs.io/) — Design by contract for Python. Write bug-free code.  By adding a few decorators to your code, you get for free tests, static analysis, formal verification, and much more.
-
 - [Dlint](https://github.com/dlint-py/dlint) — A tool for ensuring Python code is secure.
 
 - [fixit](https://pypi.org/project/fixit) — A framework for creating lint rules and corresponding auto-fixes for source code.
@@ -1323,6 +1321,10 @@ It uses the pycodestyle utility to determine what parts of the code needs to be 
 
 
 - **cohesion** :warning: — A tool for measuring Python class cohesion.
+
+
+
+- **deal** :warning: — Design by contract for Python. Write bug-free code.  By adding a few decorators to your code, you get for free tests, static analysis, formal verification, and much more.
 
 
 
@@ -1885,6 +1887,8 @@ TSLint is an extensible static analysis tool that checks TypeScript code for rea
 ## Multiple languages
 
 
+- [AI Guard](https://getaiguard.dev) — ESLint plugin and CLI for problems common in AI-generated JavaScript and TypeScript, such as floating promises, empty catch blocks, hardcoded secrets, SQL built from strings, routes without auth middleware, placeholder implementations and tests that cannot fail. Also reports changes that weaken checks, such as skipped tests or lowered coverage, and outputs SARIF for GitHub Code Scanning. Rules also run in Oxlint.
+
 - [ale](https://github.com/w0rp/ale) — Asynchronous Lint Engine for Vim and NeoVim with support for many languages.
 
 - [Android Studio](https://developer.android.com/studio) — Based on IntelliJ IDEA, and comes bundled with tools for Android including Android Lint.
@@ -2315,6 +2319,8 @@ orchestration to ensure zero breaking changes. Specialized for React, Next.js, a
 <h2>AI-generated code</h2>
 
 
+- [AI Guard](https://getaiguard.dev) — ESLint plugin and CLI for problems common in AI-generated JavaScript and TypeScript, such as floating promises, empty catch blocks, hardcoded secrets, SQL built from strings, routes without auth middleware, placeholder implementations and tests that cannot fail. Also reports changes that weaken checks, such as skipped tests or lowered coverage, and outputs SARIF for GitHub Code Scanning. Rules also run in Oxlint.
+
 - [thailint](https://thai-lint.readthedocs.io/) — Multi-language linter targeting anti-patterns that appear disproportionately in AI-generated code: duplicated blocks across files, excessive nesting, magic numbers, Single Responsibility violations, and linter suppressions added without justification. Covers Python, TypeScript, JavaScript and Rust from one configuration, ships a pre-commit hook per rule, and emits text, JSON or SARIF for CI.
 
 
@@ -2546,8 +2552,6 @@ Loading address: binbloom can parse a raw binary firmware and determine its load
 
 - [cookstyle](https://docs.chef.io/workstation/cookstyle/) — Cookstyle is a linting tool based on the RuboCop Ruby linting tool for Chef cookbooks.
 
-- [foodcritic](http://www.foodcritic.io) — A lint tool that checks Chef cookbooks for common problems.
-
 - [kics](https://kics.io/) — Find security vulnerabilities, compliance issues, and infrastructure misconfigurations in your infrastructure-as-code. Supports Terraform, Kubernetes, Docker, AWS CloudFormation and Ansible
 
 - [metadata-json-lint](https://github.com/voxpupuli/metadata-json-lint) — Tool to check the validity of Puppet metadata.json files.
@@ -2570,6 +2574,10 @@ Loading address: binbloom can parse a raw binary firmware and determine its load
 
 
 - **cfn_nag** :warning: — A linter for AWS CloudFormation templates.
+
+
+
+- **foodcritic** :warning: — A lint tool that checks Chef cookbooks for common problems.
 
 
 
