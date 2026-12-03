@@ -1,14 +1,21 @@
-name: Skylos                                                         
-categories:                                                          
-  - linter                                                           
-tags:                                                                
-  - python                                                           
-  - typescript                                                       
-  - go                                                               
-  - security   
-types:                                                               
-  - cli  
-homepage: https://github.com/duriantaco/skylos                       
-source: https://github.com/duriantaco/skylos                         
-license: Apache 2.0                                                         
-description: 'Dead code detection, security scanning, secrets detection, and code quality analysis for Python, TypeScript, and Go. Framework-aware analysis with 98% recall. Includes CI/CD GitHub Action, VS Code extension, and MCP server for AI agent integration.'
+name: Skylos
+categories:
+  - linter
+tags:
+  - python
+  - typescript
+  - javascript
+  - java
+  - go
+  - php
+  - dart
+  - security
+  - ci
+  - dockerfile
+  - ai-generated-code
+types:
+  - cli
+homepage: https://skylos.dev
+source: https://github.com/duriantaco/skylos
+license: Apache License 2.0
+description: 'Open-source PR gate that checks what AI coding agents changed before merge: deleted or skipped tests, packages that do not exist, security bugs, secrets, vulnerable dependencies, quality regressions and dead code. Deepest in Python, TypeScript/JavaScript and Java. Go, PHP and Dart get dead-code and security checks. Checks GitHub Actions, GitLab CI and Dockerfiles too. Runs locally without an account. GitHub Action, agent hooks for Claude Code, Codex and Cursor, VS Code extension and MCP server.'
