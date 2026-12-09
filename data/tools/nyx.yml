@@ -1,0 +1,33 @@
+name: Nyx
+categories:
+  - linter
+tags:
+  - c
+  - ci
+  - cpp
+  - go
+  - java
+  - javascript
+  - php
+  - python
+  - ruby
+  - rust
+  - security
+  - typescript
+license: GPL-3.0-or-later
+types:
+  - cli
+source: 'https://github.com/getnyx/nyx'
+homepage: 'https://getnyx.io'
+description: >-
+  A local-first security scanner for Python, JavaScript, TypeScript, Go,
+  Java, PHP, Ruby and Rust, with C and C++ in preview. It follows untrusted
+  data across files and functions to find issues such as SQL injection and
+  missing ownership checks, and can confirm eligible findings by running
+  them in a sandbox. Review findings in a local browser UI, or export JSON
+  or SARIF for CI. No cloud or account needed.
+resources:
+  - title: Nyx benchmark results
+    url: https://benchmark.getnyx.io
+demos:
+  - https://demo.getnyx.io
