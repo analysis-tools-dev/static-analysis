@@ -68,6 +68,9 @@ jobs:
               > "$RUNNER_TEMP/pr-check/$file"
           done < "$RUNNER_TEMP/pr-check/tools.tsv"
           if [ -s "$RUNNER_TEMP/pr-check/tools.tsv" ]; then
+            # Read proposed tag definitions as data, never as executable PR code.
+            gh api --method GET "repos/$HEAD_REPO/contents/data/tags.yml" -f ref="$HEAD_SHA" --jq .content | base64 --decode \
+              > "$RUNNER_TEMP/pr-check/data/tags.yml"
             echo "found=true" >> "$GITHUB_OUTPUT"
           fi
 
@@ -81,7 +84,7 @@ jobs:
         if: steps.tools.outputs.found == 'true'
         run: cargo build --release --locked --manifest-path ci/Cargo.toml -p pr-check
 
-      - name: Check tool criteria
+      - name: Check tags and tool criteria
         if: steps.tools.outputs.found == 'true'
         id: check
         working-directory: ${{ runner.temp }}/pr-check
@@ -94,7 +97,8 @@ jobs:
           files=(data/tools/*.yml data/tools/*.yaml)
           [ "${#files[@]}" -gt 0 ]
           status=0
-          "$GITHUB_WORKSPACE/ci/target/release/pr-check" "${files[@]}" || status=$?
+          "$GITHUB_WORKSPACE/ci/target/release/pr-check" "${files[@]}" 2> checker-errors.txt || status=$?
+          cat checker-errors.txt >&2
           echo "status=$status" >> "$GITHUB_OUTPUT"
 
       - name: Report README check
@@ -105,7 +109,12 @@ jobs:
           if [ "$TOOLS_FOUND" != 'true' ]; then
             printf 'No new tool entries to check.\n' > "$RUNNER_TEMP/pr-check/comment.md"
           elif [ ! -s "$RUNNER_TEMP/pr-check/comment.md" ]; then
-            printf 'Tool criteria checks could not complete. Please inspect the workflow logs, fix any errors, and rerun the check.\n' > "$RUNNER_TEMP/pr-check/comment.md"
+            {
+              printf 'Tool checks could not complete. Please fix the errors below and rerun the check.\n\n'
+              printf '```text\n'
+              cat "$RUNNER_TEMP/pr-check/checker-errors.txt"
+              printf '\n```\n'
+            } > "$RUNNER_TEMP/pr-check/comment.md"
           fi
           if [ "$README_CHANGED" != 'true' ]; then
             exit 0
@@ -118,6 +127,9 @@ jobs:
 
           This check will remain failed until the `README.md` changes are removed. README changes alone do not automatically close the PR.
           EOF
+
+      - name: Publish job summary
+        run: cat "$RUNNER_TEMP/pr-check/comment.md" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Check PR is still current
         id: current

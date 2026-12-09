@@ -7,7 +7,7 @@ use serde::{Deserialize, de::DeserializeOwned};
 
 use crate::checks::{Check, DomainAge};
 use crate::criteria::{Contributor, RepoInfo, homepage_domain, repository_report};
-use crate::input::ToolEntry;
+use crate::input::{KnownTags, ToolEntry};
 use crate::report::{CheckResult, ToolReport};
 
 pub struct GithubClient {
@@ -92,8 +92,13 @@ impl GithubClient {
 ///
 /// Returns an error if date arithmetic fails. Network and authentication failures
 /// become unverified checks, while verified criteria failures become failed checks.
-pub async fn check_tool(client: &GithubClient, tool: &ToolEntry) -> Result<ToolReport> {
+pub async fn check_tool(
+    client: &GithubClient,
+    tool: &ToolEntry,
+    known_tags: &KnownTags,
+) -> Result<ToolReport> {
     let source = &tool.source;
+    let tags = known_tags.check(tool);
 
     if let Some(ToolSource::Github(repo)) = source
         && !tool.is_proprietary()
@@ -101,7 +106,7 @@ pub async fn check_tool(client: &GithubClient, tool: &ToolEntry) -> Result<ToolR
         let repo_result = client.repo_info(repo).await;
         let contributors_result = client.contributor_count(repo).await;
 
-        repository_report(tool, &repo_result, &contributors_result, Utc::now())
+        repository_report(tool, tags, &repo_result, &contributors_result, Utc::now())
     } else {
         let domain = if tool.is_proprietary() || source.is_none() {
             tool.homepage.as_deref().and_then(homepage_domain)
@@ -141,6 +146,8 @@ pub async fn check_tool(client: &GithubClient, tool: &ToolEntry) -> Result<ToolR
         Ok(ToolReport {
             name: tool.name.clone(),
             source: source.clone(),
+            homepage: tool.homepage.clone(),
+            tags,
             stars: CheckResult::Skip("N/A".into()),
             contributors: CheckResult::Skip("N/A".into()),
             age,
@@ -206,11 +213,21 @@ mod tests {
                 source: source.map(Into::into),
                 homepage: None,
                 license: Some("proprietary".into()),
+                tags: Some(vec!["rust".into()]),
             };
-            let report = check_tool(&client, &tool).await?;
+            let report = check_tool(
+                &client,
+                &tool,
+                &KnownTags::read(
+                    &std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+                        .join("../../../data/tags.yml"),
+                )?,
+            )
+            .await?;
             assert_eq!(report.status(), "REVIEW");
             assert!(!report.should_close());
             assert_eq!(report.source, tool.source);
+            assert_eq!(report.homepage, tool.homepage);
             let reports = Reports::from_iter([report]);
             assert_eq!(reports.exit_code(), ExitCode::FAILURE);
             let comment = Comment::from(&reports).to_string();
@@ -241,10 +258,20 @@ mod tests {
                 source: Some(source.into()),
                 homepage: Some("https://example.invalid".into()),
                 license: None,
+                tags: Some(vec!["rust".into()]),
             };
-            let report = check_tool(&client, &tool).await?;
+            let report = check_tool(
+                &client,
+                &tool,
+                &KnownTags::read(
+                    &std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+                        .join("../../../data/tags.yml"),
+                )?,
+            )
+            .await?;
             assert_eq!(report.status(), "REVIEW");
             assert_eq!(report.source, tool.source);
+            assert_eq!(report.homepage, tool.homepage);
             assert!(report.domain.is_none());
             assert_eq!(report.stars.message(), "N/A");
             assert_eq!(report.contributors.message(), "N/A");
@@ -268,8 +295,17 @@ mod tests {
                 source: None,
                 homepage: homepage.map(str::to_owned),
                 license: None,
+                tags: Some(vec!["rust".into()]),
             };
-            let report = check_tool(&client, &tool).await?;
+            let report = check_tool(
+                &client,
+                &tool,
+                &KnownTags::read(
+                    &std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+                        .join("../../../data/tags.yml"),
+                )?,
+            )
+            .await?;
             assert_eq!(report.status(), "REVIEW");
             assert!(report.domain.is_none());
             assert!(!report.should_close());

@@ -1,6 +1,6 @@
 //! PR contribution checker for analysis-tools-dev/static-analysis.
 //!
-//! Reads new or modified YAML files under `data/tools/` that were introduced
+//! Reads new YAML files under `data/tools/` selected by the workflow and introduced
 //! by a pull request, fetches metadata from the GitHub API for each tool's
 //! source repository, and evaluates each tool against the contributing
 //! criteria:
@@ -34,14 +34,18 @@ use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 use std::{env, fs};
 
-use input::{ToolEntry, ToolPath};
+use input::{KnownTags, ToolEntry, ToolPath};
 use network::{GithubClient, check_tool};
 use report::{Comment, Reports};
 
 #[derive(Debug, Parser)]
 #[command(version, about)]
 struct Args {
-    /// Changed files to check; only YAML files under data/tools are inspected.
+    /// Tag catalog relative to the working directory (or an absolute path).
+    #[arg(long, default_value = "data/tags.yml", value_name = "PATH")]
+    tags: PathBuf,
+
+    /// New files selected by the caller; only YAML files under data/tools are inspected.
     #[arg(value_name = "FILE")]
     files: Vec<PathBuf>,
 }
@@ -69,11 +73,19 @@ async fn main() -> Result<ExitCode> {
         .files
         .into_iter()
         .filter_map(|path| ToolPath::try_from(path).ok());
-    let reports: Reports = stream::iter(paths)
-        .then(async |path| {
-            let tool = ToolEntry::read(&path)?;
+    let tools: Vec<_> = paths
+        .map(|path| ToolEntry::read(&path))
+        .collect::<Result<_>>()?;
+    let known_tags = if tools.is_empty() {
+        None
+    } else {
+        Some(KnownTags::read(&args.tags)?)
+    };
+    let reports: Reports = stream::iter(tools)
+        .then(async |tool| {
+            let tags = known_tags.as_ref().context("Tag catalog not loaded")?;
             eprintln!("Checking '{}'...", tool.name);
-            check_tool(&client, &tool).await
+            check_tool(&client, &tool, tags).await
         })
         .try_collect()
         .await?;
@@ -119,6 +131,11 @@ mod tests {
                 PathBuf::from("README.md")
             ]
         );
+        assert_eq!(args.tags, PathBuf::from("data/tags.yml"));
+        let custom =
+            Args::try_parse_from(["pr-check", "--tags", "/tmp/tags.yml", "data/tools/new.yml"])?;
+        assert_eq!(custom.tags, PathBuf::from("/tmp/tags.yml"));
+        assert_eq!(custom.files, [PathBuf::from("data/tools/new.yml")]);
         assert!(Args::try_parse_from(["pr-check"])?.files.is_empty());
         for (flag, kind) in [
             ("--help", clap::error::ErrorKind::DisplayHelp),

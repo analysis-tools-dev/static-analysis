@@ -44,6 +44,8 @@ impl CheckResult {
 pub struct ToolReport {
     pub name: String,
     pub source: Option<ToolSource>,
+    pub homepage: Option<String>,
+    pub tags: CheckResult,
     pub stars: CheckResult,
     pub contributors: CheckResult,
     pub age: CheckResult,
@@ -55,6 +57,10 @@ pub struct ToolReport {
 
 impl ToolReport {
     pub const fn has_nonpassing_checks(&self) -> bool {
+        !self.tags.is_pass() || self.needs_review()
+    }
+
+    pub const fn needs_review(&self) -> bool {
         !self.stars.is_pass() || !self.contributors.is_pass() || !self.age.is_pass()
     }
 
@@ -64,7 +70,7 @@ impl ToolReport {
     }
 
     pub const fn status(&self) -> &'static str {
-        if self.should_close() {
+        if self.should_close() || self.tags.is_fail() {
             "FAIL"
         } else if self.has_nonpassing_checks() {
             "REVIEW"
@@ -109,7 +115,8 @@ impl FromIterator<ToolReport> for Reports {
 pub struct Comment<'a> {
     marker: &'a str,
     reports: &'a [ToolReport],
-    any_failures: bool,
+    invalid_tags: bool,
+    needs_review: bool,
     should_close: bool,
 }
 
@@ -118,7 +125,8 @@ impl<'a> From<&'a Reports> for Comment<'a> {
         Self {
             marker: COMMENT_MARKER,
             reports: &reports.0,
-            any_failures: reports.0.iter().any(ToolReport::has_nonpassing_checks),
+            invalid_tags: reports.0.iter().any(|report| report.tags.is_fail()),
+            needs_review: reports.0.iter().any(ToolReport::needs_review),
             should_close: reports.0.iter().any(ToolReport::should_close),
         }
     }
@@ -133,12 +141,72 @@ mod tests {
         ToolReport {
             name: "Example".into(),
             source: Some("https://github.com/example/tool".into()),
+            homepage: None,
+            tags: CheckResult::Pass("Valid tags".into()),
             stars: CheckResult::Pass("20 stars".into()),
             contributors: CheckResult::Pass("2 contributors".into()),
             age: CheckResult::Pass("at least 6 months".into()),
             domain: None,
             note: None,
         }
+    }
+
+    #[test]
+    fn website_is_rendered_only_when_present() {
+        for homepage in [None, Some("https://example.com/tool")] {
+            let report = ToolReport {
+                homepage: homepage.map(str::to_owned),
+                ..passing_report()
+            };
+            let reports = Reports::from_iter([report]);
+            let comment = Comment::from(&reports).to_string();
+            assert_eq!(comment.contains("Website:"), homepage.is_some());
+            if let Some(homepage) = homepage {
+                assert!(
+                    comment
+                        .lines()
+                        .any(|line| line == format!("Website: {homepage}"))
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn tag_failures_display_fail_but_only_eligibility_failures_close() {
+        for eligibility in 0..3 {
+            let mut report = passing_report();
+            report.tags = CheckResult::Fail("Unknown tag: typo. See `data/tags.yml`.".into());
+            match eligibility {
+                1 => report.stars = CheckResult::Skip("API unavailable".into()),
+                2 => report.stars = CheckResult::Fail("1 star".into()),
+                _ => {}
+            }
+            assert_eq!(report.status(), "FAIL");
+            assert_eq!(report.should_close(), eligibility == 2);
+            let reports = Reports::from_iter([report]);
+            assert_eq!(
+                reports.exit_code(),
+                ExitCode::from(if eligibility == 2 { 2 } else { 1 })
+            );
+            let comment = Comment::from(&reports).to_string();
+            assert!(comment.contains("[FAIL]"));
+            assert!(comment.contains("Unknown tag: typo"));
+            assert!(comment.contains("Please fix the tag errors above"));
+            assert!(!comment.contains("All tool eligibility criteria passed"));
+            assert_eq!(
+                comment.contains("closing this pull request"),
+                eligibility == 2
+            );
+            assert_eq!(comment.contains("needs manual review"), eligibility == 1);
+        }
+        let mut invalid_tags = passing_report();
+        invalid_tags.tags = CheckResult::Fail("Unknown tag".into());
+        let mut ineligible = passing_report();
+        ineligible.age = CheckResult::Fail("Too young".into());
+        assert_eq!(
+            Reports::from_iter([invalid_tags, ineligible]).exit_code(),
+            ExitCode::from(2)
+        );
     }
 
     #[test]
@@ -185,7 +253,8 @@ mod tests {
             assert_eq!(reports.exit_code(), ExitCode::SUCCESS);
             let comment = Comment::from(&reports);
             assert!(comment.reports.is_empty());
-            assert!(!comment.any_failures);
+            assert!(!comment.invalid_tags);
+            assert!(!comment.needs_review);
             assert!(!comment.should_close);
             assert!(comment.render()?.contains("No new tool files detected"));
         }

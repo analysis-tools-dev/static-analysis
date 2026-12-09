@@ -3,8 +3,52 @@
 use anyhow::{Context, Result, ensure};
 use github_repo::ToolSource;
 use serde::Deserialize;
+use std::collections::HashSet;
 use std::fmt;
-use std::path::{Component, PathBuf};
+use std::path::{Component, Path, PathBuf};
+
+use crate::report::CheckResult;
+
+/// Tag values from the catalog supplied by the workflow.
+#[derive(Debug)]
+pub struct KnownTags(HashSet<String>);
+
+impl KnownTags {
+    pub fn read(path: &Path) -> Result<Self> {
+        #[derive(Deserialize)]
+        struct Tag {
+            value: String,
+        }
+
+        let file = std::fs::File::open(path)
+            .with_context(|| format!("Cannot open tag catalog {}", path.display()))?;
+        let tags: Vec<Tag> = serde_saphyr::from_reader(file)
+            .with_context(|| format!("Cannot parse tag catalog {}", path.display()))?;
+        Ok(Self(tags.into_iter().map(|tag| tag.value).collect()))
+    }
+
+    pub fn check(&self, tool: &ToolEntry) -> CheckResult {
+        let tags = tool.tags.as_deref().unwrap_or_default();
+        if tags.is_empty() {
+            return CheckResult::Fail(
+                "Missing or empty tags. Add at least one tag from `data/tags.yml`.".into(),
+            );
+        }
+        let invalid: Vec<_> = tags
+            .iter()
+            .filter(|tag| tag.trim().is_empty() || !self.0.contains(*tag))
+            .map(|tag| format!("{tag:?}"))
+            .collect();
+        if invalid.is_empty() {
+            CheckResult::Pass("All tags are listed in `data/tags.yml`".into())
+        } else {
+            CheckResult::Fail(format!(
+                "Unknown or empty tags: {}. Choose tags from `data/tags.yml`, or add new tag definitions there in this PR.",
+                invalid.join(", ")
+            ))
+        }
+    }
+}
 
 /// A relative YAML path under `data/tools`, with no parent-directory traversal.
 /// This classifies a catalog path; it does not resolve symlinks or guarantee existence.
@@ -44,6 +88,7 @@ pub struct ToolEntry {
     pub source: Option<ToolSource>,
     pub homepage: Option<String>,
     pub license: Option<String>,
+    pub tags: Option<Vec<String>>,
 }
 
 impl ToolEntry {
@@ -67,7 +112,36 @@ impl ToolEntry {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use std::path::Path;
+
+    #[test]
+    fn validates_missing_empty_unknown_and_multiple_tags() -> Result<()> {
+        let tags = KnownTags(HashSet::from(["rust".into(), "python".into()]));
+        for (yaml, passes, invalid) in [
+            ("", false, vec![]),
+            ("tags: null", false, vec![]),
+            ("tags: []", false, vec![]),
+            ("tags: ['']", false, vec!["\"\""]),
+            ("tags: ['   ']", false, vec!["\"   \""]),
+            ("tags: [rust]", true, vec![]),
+            ("tags: [rust, python]", true, vec![]),
+            ("tags: [unknown]", false, vec!["unknown"]),
+            (
+                "tags: [rust, typo, another-typo]",
+                false,
+                vec!["typo", "another-typo"],
+            ),
+        ] {
+            let tool: ToolEntry = serde_saphyr::from_str(&format!("name: Example\n{yaml}\n"))?;
+            let result = tags.check(&tool);
+            assert_eq!(result.is_pass(), passes, "{yaml}");
+            assert_eq!(result.is_fail(), !passes, "{yaml}");
+            assert!(result.message().contains("data/tags.yml"));
+            for value in invalid {
+                assert!(result.message().contains(value), "{}", result.message());
+            }
+        }
+        Ok(())
+    }
 
     #[test]
     fn parses_only_catalog_yaml_paths() -> Result<()> {
@@ -109,6 +183,7 @@ mod tests {
     #[test]
     fn parses_catalog() -> Result<()> {
         let tools = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../data/tools");
+        let tags = KnownTags::read(&tools.join("../tags.yml"))?;
         let mut count = 0;
         for entry in std::fs::read_dir(tools)? {
             let entry = entry?;
@@ -117,6 +192,13 @@ mod tests {
                 let tool: ToolEntry =
                     serde_saphyr::from_reader(std::fs::File::open(entry.path())?)?;
                 assert!(!tool.name.is_empty(), "{}", entry.path().display());
+                let result = tags.check(&tool);
+                assert!(
+                    result.is_pass(),
+                    "{}: {}",
+                    entry.path().display(),
+                    result.message()
+                );
                 count += 1;
             }
         }
