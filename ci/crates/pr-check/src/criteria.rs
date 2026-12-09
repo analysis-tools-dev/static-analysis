@@ -6,7 +6,7 @@ use serde::Deserialize;
 
 use crate::checks::{Check, Contributors, RepositoryAge, Stars};
 use crate::input::ToolEntry;
-use crate::report::ToolReport;
+use crate::report::{CheckResult, ToolReport};
 
 /// Response from `GET /repos/{owner}/{repo}`.
 #[derive(Debug, Deserialize)]
@@ -39,6 +39,7 @@ const AUTOMATION_LOGINS: &[&str] = &["claude", "dependabot", "renovate-bot"];
 /// Evaluate fetched metadata without performing I/O; unavailable checks require review.
 pub fn repository_report(
     tool: &ToolEntry,
+    tags: CheckResult,
     repo_result: &Result<Option<RepoInfo>>,
     contributors_result: &Result<Option<usize>>,
     now: DateTime<Utc>,
@@ -65,6 +66,8 @@ pub fn repository_report(
     Ok(ToolReport {
         name: tool.name.clone(),
         source: tool.source.clone(),
+        homepage: tool.homepage.clone(),
+        tags,
         stars,
         contributors,
         age,
@@ -181,7 +184,31 @@ mod tests {
             source: Some("https://github.com/example/tool".into()),
             homepage: None,
             license: None,
+            tags: Some(vec!["rust".into()]),
         }
+    }
+
+    #[test]
+    fn repository_report_preserves_homepage_and_tag_failure() -> Result<()> {
+        for homepage in [None, Some("https://example.com/tool")] {
+            let mut tool = example_tool();
+            tool.homepage = homepage.map(str::to_owned);
+            let report = repository_report(
+                &tool,
+                CheckResult::Fail("Unknown tag".into()),
+                &Ok(Some(RepoInfo {
+                    stargazers_count: 20,
+                    created_at: "2020-01-01T00:00:00Z".parse()?,
+                })),
+                &Ok(Some(2)),
+                "2026-09-01T12:00:00Z".parse()?,
+            )?;
+            assert_eq!(report.homepage, tool.homepage);
+            assert!(report.tags.is_fail());
+            assert_eq!(report.status(), "FAIL");
+            assert!(!report.should_close());
+        }
+        Ok(())
     }
 
     #[test]
@@ -193,6 +220,7 @@ mod tests {
                 for seconds in [-1, 0, 1] {
                     let report = repository_report(
                         &example_tool(),
+                        CheckResult::Pass("Valid tags".into()),
                         &Ok(Some(RepoInfo {
                             stargazers_count: stars,
                             created_at,
@@ -226,6 +254,7 @@ mod tests {
         ] {
             let report = repository_report(
                 &example_tool(),
+                CheckResult::Pass("Valid tags".into()),
                 &Ok(Some(RepoInfo {
                     stargazers_count: 20,
                     created_at: created.parse()?,
@@ -241,7 +270,13 @@ mod tests {
     #[test]
     fn missing_or_unavailable_metadata_is_not_a_verified_failure() -> Result<()> {
         let now = "2026-09-01T12:00:00Z".parse::<DateTime<Utc>>()?;
-        let missing = repository_report(&example_tool(), &Ok(None), &Ok(None), now)?;
+        let missing = repository_report(
+            &example_tool(),
+            CheckResult::Pass("Valid tags".into()),
+            &Ok(None),
+            &Ok(None),
+            now,
+        )?;
         assert_eq!(missing.status(), "REVIEW");
         assert_eq!(missing.stars.message(), "repository not found");
         assert_eq!(missing.age.message(), "repository not found");
@@ -255,6 +290,7 @@ mod tests {
 
         let unavailable = repository_report(
             &example_tool(),
+            CheckResult::Pass("Valid tags".into()),
             &Err(anyhow::anyhow!("rate limited")),
             &Err(anyhow::anyhow!("connection failed")),
             now,
@@ -276,6 +312,7 @@ mod tests {
 
         let verified = repository_report(
             &example_tool(),
+            CheckResult::Pass("Valid tags".into()),
             &Err(anyhow::anyhow!("rate limited")),
             &Ok(Some(1)),
             now,
@@ -294,6 +331,7 @@ mod tests {
         ] {
             let report = repository_report(
                 &example_tool(),
+                CheckResult::Pass("Valid tags".into()),
                 &Ok(Some(RepoInfo {
                     stargazers_count: stars,
                     created_at: created.parse()?,
