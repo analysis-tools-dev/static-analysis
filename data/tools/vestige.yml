@@ -1,0 +1,15 @@
+name: vestige
+categories:
+  - linter
+tags:
+  - security
+  - rust
+  - ci
+license: AGPL-3.0-only
+types:
+  - cli
+source: 'https://github.com/samvallad33/vestige'
+homepage: 'https://samvallad33.github.io/vestige/'
+description: >-
+  Local Rust AI coding agent safety kernel, SARIF 2.1.0 security scanner, and
+  deterministic causal audit engine.
