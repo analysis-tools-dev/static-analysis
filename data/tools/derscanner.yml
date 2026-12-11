@@ -3,6 +3,7 @@ categories:
   - linter
 tags:
   - abap
+  - ai-generated-code
   - apex
   - asp
   - c
@@ -29,7 +30,11 @@ tags:
   - rust
   - scala
   - security
+  - smart-contracts
   - swift
+  - tsql
+  - typescript
+  - vba
   - vbasic
   - vbnet
   - vbscript
