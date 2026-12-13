@@ -1,0 +1,15 @@
+name: BasedPyright
+categories:
+  - linter
+tags:
+  - python
+license: MIT License
+types:
+  - cli
+  - ide-plugin
+source: https://github.com/DetachHead/basedpyright
+homepage: https://docs.basedpyright.com/
+description: A fork of Pyright with additional type checking rules, stricter defaults, and language server improvements.
+resources:
+  - title: Installation guide
+    url: https://docs.basedpyright.com/latest/installation/command-line-and-language-server/
