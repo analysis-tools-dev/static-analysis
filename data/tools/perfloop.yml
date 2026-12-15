@@ -1,0 +1,42 @@
+name: Perfloop
+categories:
+  - linter
+  - performance
+tags:
+  - ai-generated-code
+  - c
+  - ci
+  - cpp
+  - csharp
+  - go
+  - java
+  - javascript
+  - kotlin
+  - python
+  - rust
+  - scala
+  - security
+  - typescript
+  - uses-llm
+license: proprietary
+types:
+  - service
+homepage: 'https://perfloop.ai'
+pricing: 'https://perfloop.ai/pricing'
+plans:
+  free: false
+  oss: true
+resources:
+  - title: Merged open-source record
+    url: https://perfloop.ai/record
+  - title: Public open-source Cases
+    url: https://perfloop.ai/t/oss/frontier
+  - title: How Perfloop proves changes
+    url: https://perfloop.ai/docs/how-it-works
+description: >-
+  Perfloop analyzes repositories to find performance problems, concurrency and
+  correctness bugs, and (on Pro and Enterprise once enabled) security flaws.
+  Each performance change requires paired measurements against the original
+  code, and each bug or security fix requires a check that fails before the
+  fix and passes after it, verified independently before a pull request can
+  open. Integrates with GitHub, GitLab, and coding agents over MCP.
