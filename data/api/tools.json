@@ -14644,6 +14644,65 @@
     "demos": null,
     "wrapper": null
   },
+  "perfloop": {
+    "name": "Perfloop",
+    "categories": [
+      "linter",
+      "performance"
+    ],
+    "languages": [
+      "c",
+      "csharp",
+      "cpp",
+      "go",
+      "java",
+      "javascript",
+      "kotlin",
+      "python",
+      "rust",
+      "scala",
+      "typescript"
+    ],
+    "other": [
+      "ai-generated-code",
+      "ci",
+      "security",
+      "uses-llm"
+    ],
+    "licenses": [
+      "proprietary"
+    ],
+    "types": [
+      "service"
+    ],
+    "homepage": "https://perfloop.ai",
+    "source": null,
+    "pricing": "https://perfloop.ai/pricing",
+    "plans": {
+      "free": false,
+      "oss": true
+    },
+    "description": "Perfloop analyzes repositories to find performance problems, concurrency and correctness bugs, and (on Pro and Enterprise once enabled) security flaws. Each performance change requires paired measurements against the original code, and each bug or security fix requires a check that fails before the fix and passes after it, verified independently before a pull request can open. Integrates with GitHub, GitLab, and coding agents over MCP.",
+    "discussion": null,
+    "deprecated": null,
+    "resources": [
+      {
+        "title": "Merged open-source record",
+        "url": "https://perfloop.ai/record"
+      },
+      {
+        "title": "Public open-source Cases",
+        "url": "https://perfloop.ai/t/oss/frontier"
+      },
+      {
+        "title": "How Perfloop proves changes",
+        "url": "https://perfloop.ai/docs/how-it-works"
+      }
+    ],
+    "reviews": null,
+    "demos": null,
+    "wrapper": null
+  },
   "perl-analyzer": {
     "name": "Perl::Analyzer",
     "categories": [
