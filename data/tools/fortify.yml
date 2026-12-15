@@ -31,7 +31,7 @@ tags:
 license: proprietary
 types:
   - ide-plugin
-homepage: https://www.opentext.com/products/static-application-security-testing
+homepage: https://www.microfocus.com/documentation/fortify-static-code-analyzer-and-tools/
 pricing: https://www.opentext.com/products/fortify-on-demand/trial
 plans:
   free: false
