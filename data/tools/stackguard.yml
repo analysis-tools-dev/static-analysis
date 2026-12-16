@@ -1,0 +1,16 @@
+name: StackGuard
+categories:
+  - linter
+tags:
+  - yaml
+  - json
+  - configfile
+  - ci
+  - security
+license: MIT License
+types:
+  - cli
+  - ide-plugin
+source: 'https://github.com/oriancy/stackguard'
+homepage: 'https://stackguard.oriancy.com'
+description: 'Local zero-egress AST security linter for MCP configs (mcp.json), n8n workflows, Docker Compose, Caddyfile & Traefik (74 rules, SARIF 2.1.0, MCP server).'
