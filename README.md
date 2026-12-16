@@ -1988,7 +1988,7 @@ It supports multiple languages and is designed to be extensible, allowing you to
 
 - [Find Security Bugs](https://find-sec-bugs.github.io) — The SpotBugs plugin for security audits of Java web applications and Android applications. (Also work with Kotlin, Groovy and Scala projects)
 
-- [Fortify](https://www.opentext.com/products/static-application-security-testing) :copyright: — A commercial static analysis platform that supports the scanning of C/C++, C#, VB.NET, VB6, ABAP/BSP, ActionScript, Apex, ASP.NET, Classic ASP, VB Script, Cobol, ColdFusion, HTML, Java, JS, JSP, MXML/Flex, Objective-C, PHP, PL/SQL, T-SQL, Python (2.6, 2.7), Ruby (1.9.3), Swift, Scala, VB, and XML.
+- [Fortify](https://www.microfocus.com/documentation/fortify-static-code-analyzer-and-tools/) :copyright: — A commercial static analysis platform that supports the scanning of C/C++, C#, VB.NET, VB6, ABAP/BSP, ActionScript, Apex, ASP.NET, Classic ASP, VB Script, Cobol, ColdFusion, HTML, Java, JS, JSP, MXML/Flex, Objective-C, PHP, PL/SQL, T-SQL, Python (2.6, 2.7), Ruby (1.9.3), Swift, Scala, VB, and XML.
 
 - [Frame](https://github.com/lambdasec/frame) — Security scanner that pairs taint analysis with separation-logic checks in Z3, plus an optional LLM layer. Symbolic frontends cover Python, Java, JavaScript/TypeScript, C/C++ and C#. LLM findings are reported in a separate tier from symbolic ones, and the LLM layer runs on any OpenAI-compatible endpoint, including a local one.
 
@@ -2001,7 +2001,7 @@ It supports multiple languages and is designed to be extensible, allowing you to
 
 - [graudit](http://www.justanotherhacker.com) — Grep rough audit - source code auditing tool.
 
-- [HCL AppScan Source](https://www.hcltechsw.com/products/appscan) :copyright: — Commercial Static Code Analysis.
+- [HCL AppScan Source](https://help.hcl-software.com/appscan/Welcome.html) :copyright: — Commercial Static Code Analysis.
 
 - [Hound CI](https://houndci.com) — Comments on style violations in GitHub pull requests. Supports Coffeescript, Go, HAML, JavaScript, Ruby, SCSS and Swift.
 
@@ -2327,6 +2327,8 @@ orchestration to ensure zero breaking changes. Specialized for React, Next.js, a
 
 - [AI Guard](https://getaiguard.dev) — ESLint plugin and CLI for problems common in AI-generated JavaScript and TypeScript, such as floating promises, empty catch blocks, hardcoded secrets, SQL built from strings, routes without auth middleware, placeholder implementations and tests that cannot fail. Also reports changes that weaken checks, such as skipped tests or lowered coverage, and outputs SARIF for GitHub Code Scanning. Rules also run in Oxlint.
 
+- [DerScanner](https://derscanner.com/) :copyright: — Multi-language Static Application Security Testing (SAST) platform that detects critical vulnerabilities, including hardcoded secrets, weak cryptography, backdoors, SQL injections, insecure configurations, etc.
+
 - [Perfloop](https://perfloop.ai) :copyright: — Perfloop analyzes repositories to find performance problems, concurrency and correctness bugs, and (on Pro and Enterprise once enabled) security flaws. Each performance change requires paired measurements against the original code, and each bug or security fix requires a check that fails before the fix and passes after it, verified independently before a pull request can open. Integrates with GitHub, GitLab, and coding agents over MCP.
 
 - [Skylos](https://skylos.dev) — Open-source PR gate that checks what AI coding agents changed before merge: deleted or skipped tests, packages that do not exist, security bugs, secrets, vulnerable dependencies, quality regressions and dead code. Deepest in Python, TypeScript/JavaScript and Java. Go, PHP and Dart get dead-code and security checks. Checks GitHub Actions, GitLab CI and Dockerfiles too. Runs locally without an account. GitHub Action, agent hooks for Claude Code, Codex and Cursor, VS Code extension and MCP server.
@@ -2339,7 +2341,7 @@ orchestration to ensure zero breaking changes. Specialized for React, Next.js, a
 <h2>Agent Skills</h2>
 
 
-- [LintLang](https://lintlang.ai/) — Static linter for natural-language instructions that control AI agents. Detects ambiguous tool descriptions, missing limits, conflicting directives, and schema gaps in local files and CI without model or network calls.
+- [LintLang](https://lintlang.ai/) — Static linter for natural-language instructions that control AI agents. Detects ambiguous tool descriptions, missing limits, conflicting directives, and schema gaps in local files and CI without model or network calls. Includes a GitHub Action and a pre-commit hook and emits JSON and SARIF reports.
 
 - [skillsaw](https://skillsaw.org/) — Configurable linter for the files that steer AI coding agents, including skills, plugins, instruction files, hooks, and related configuration. Detects structural, content-quality, and security issues and provides deterministic autofixes, baselines, and CI-ready output.
 
@@ -2533,7 +2535,7 @@ Loading address: binbloom can parse a raw binary firmware and determine its load
 
 - [dotenv-linter (Rust)](https://dotenv-linter.github.io/#/) — Lightning-fast linter for .env files. Written in Rust
 
-- [LintLang](https://lintlang.ai/) — Static linter for natural-language instructions that control AI agents. Detects ambiguous tool descriptions, missing limits, conflicting directives, and schema gaps in local files and CI without model or network calls.
+- [LintLang](https://lintlang.ai/) — Static linter for natural-language instructions that control AI agents. Detects ambiguous tool descriptions, missing limits, conflicting directives, and schema gaps in local files and CI without model or network calls. Includes a GitHub Action and a pre-commit hook and emits JSON and SARIF reports.
 
 - [skillsaw](https://skillsaw.org/) — Configurable linter for the files that steer AI coding agents, including skills, plugins, instruction files, hooks, and related configuration. Detects structural, content-quality, and security issues and provides deterministic autofixes, baselines, and CI-ready output.
 
@@ -2855,6 +2857,8 @@ Its technology helps developers automate testing, find bugs, and reduce manual l
 <h2>JSON</h2>
 
 
+- [LintLang](https://lintlang.ai/) — Static linter for natural-language instructions that control AI agents. Detects ambiguous tool descriptions, missing limits, conflicting directives, and schema gaps in local files and CI without model or network calls. Includes a GitHub Action and a pre-commit hook and emits JSON and SARIF reports.
+
 - [skillsaw](https://skillsaw.org/) — Configurable linter for the files that steer AI coding agents, including skills, plugins, instruction files, hooks, and related configuration. Detects structural, content-quality, and security issues and provides deterministic autofixes, baselines, and CI-ready output.
 
 - [Spectral](https://stoplight.io/open-source/spectral) — A flexible JSON/YAML linter, with out-of-the-box support for OpenAPI v2/v3 and AsyncAPI v2.
@@ -2977,7 +2981,7 @@ but with the following improvements:
 <h2>Markdown</h2>
 
 
-- [LintLang](https://lintlang.ai/) — Static linter for natural-language instructions that control AI agents. Detects ambiguous tool descriptions, missing limits, conflicting directives, and schema gaps in local files and CI without model or network calls.
+- [LintLang](https://lintlang.ai/) — Static linter for natural-language instructions that control AI agents. Detects ambiguous tool descriptions, missing limits, conflicting directives, and schema gaps in local files and CI without model or network calls. Includes a GitHub Action and a pre-commit hook and emits JSON and SARIF reports.
 
 - [markdownlint](https://github.com/DavidAnson/markdownlint) — Node.js -based style checker and lint tool for Markdown/CommonMark files.
 
@@ -3494,7 +3498,7 @@ TruffleHog is an open source secret-scanning engine that resolves exposed secret
 
 - [glsec](https://glsec.github.io) — Static analysis for GitLab CI/CD pipeline files (.gitlab-ci.yml), detecting insecure patterns such as unpinned includes, components and images, leaked secrets, injection through pipeline inputs and job scripts, unsafe deployments, and supply-chain risks. Runs as a CLI, pre-commit hook, CI step, or GitLab CI/CD component.
 
-- [LintLang](https://lintlang.ai/) — Static linter for natural-language instructions that control AI agents. Detects ambiguous tool descriptions, missing limits, conflicting directives, and schema gaps in local files and CI without model or network calls.
+- [LintLang](https://lintlang.ai/) — Static linter for natural-language instructions that control AI agents. Detects ambiguous tool descriptions, missing limits, conflicting directives, and schema gaps in local files and CI without model or network calls. Includes a GitHub Action and a pre-commit hook and emits JSON and SARIF reports.
 
 - [skillsaw](https://skillsaw.org/) — Configurable linter for the files that steer AI coding agents, including skills, plugins, instruction files, hooks, and related configuration. Detects structural, content-quality, and security issues and provides deterministic autofixes, baselines, and CI-ready output.
 

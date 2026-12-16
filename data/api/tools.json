@@ -5913,15 +5913,20 @@
       "rust",
       "scala",
       "swift",
+      "tsql",
+      "typescript",
       "vbscript",
       "vbasic",
-      "vbnet"
+      "vbnet",
+      "vba"
     ],
     "other": [
+      "ai-generated-code",
       "html",
       "mobile",
       "nodejs",
       "security",
+      "smart-contracts",
       "xml"
     ],
     "licenses": [
@@ -8152,7 +8157,7 @@
     "types": [
       "ide-plugin"
     ],
-    "homepage": "https://www.opentext.com/products/static-application-security-testing",
+    "homepage": "https://www.microfocus.com/documentation/fortify-static-code-analyzer-and-tools/",
     "source": null,
     "pricing": "https://www.opentext.com/products/fortify-on-demand/trial",
     "plans": {
@@ -9855,7 +9860,7 @@
     "types": [
       "service"
     ],
-    "homepage": "https://www.hcltechsw.com/products/appscan",
+    "homepage": "https://help.hcl-software.com/appscan/Welcome.html",
     "source": null,
     "pricing": "http://www.hcl-software.com/appscan/contact-us",
     "plans": {
@@ -12163,6 +12168,7 @@
     "other": [
       "skill",
       "configfile",
+      "json",
       "markdown",
       "yaml"
     ],
@@ -12176,10 +12182,19 @@
     "source": "https://github.com/hermes-labs-ai/lintlang",
     "pricing": null,
     "plans": null,
-    "description": "Static linter for natural-language instructions that control AI agents. Detects ambiguous tool descriptions, missing limits, conflicting directives, and schema gaps in local files and CI without model or network calls.",
+    "description": "Static linter for natural-language instructions that control AI agents. Detects ambiguous tool descriptions, missing limits, conflicting directives, and schema gaps in local files and CI without model or network calls. Includes a GitHub Action and a pre-commit hook and emits JSON and SARIF reports.",
     "discussion": null,
     "deprecated": null,
-    "resources": null,
+    "resources": [
+      {
+        "title": "GitHub Actions setup",
+        "url": "https://lintlang.ai/integrations/github"
+      },
+      {
+        "title": "pre-commit hook setup",
+        "url": "https://lintlang.ai/integrations/pre-commit"
+      }
+    ],
     "reviews": null,
     "demos": null,
     "wrapper": null
