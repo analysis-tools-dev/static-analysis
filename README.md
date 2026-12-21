@@ -1391,8 +1391,6 @@ YAPF follows a distinctive methodology, originating from the 'clang-format' tool
 <h2>R</h2>
 
 
-- [CodeDepends](https://github.com/duncantl/CodeDepends) — Static Code Analysis for R.
-
 - [flowR](https://github.com/flowr-analysis/flowr) — A [program slicer](https://github.com/flowr-analysis/flowr/wiki/Terminology#program-slice) and [dataflow analyzer](https://en.wikipedia.org/wiki/Data-flow_analysis) for the [R](https://www.r-project.org/) programming language. Its slicer allows you to reduce a complicated program just to the parts related for a specific task (e.g., the generation of a single or collection of plots, a significance test, ...). The dataflow analysis provides you with a detailed view on the semantics of the R code which can greatly improve other analyses. To use _flowR_, check out the [Visual Studio Code extension](https://marketplace.visualstudio.com/items?itemName=code-inspect.vscode-flowr), the [RStudio Addin](https://github.com/flowr-analysis/rstudio-addin-flowr), the [Docker image](https://hub.docker.com/r/eagleoutice/flowr), or the [R package](https://github.com/flowr-analysis/flowr-r-adapter).
 
 - [goodpractice](https://docs.ropensci.org/goodpractice/) — Analyses the source code for R packages and provides best-practice recommendations.
@@ -1407,6 +1405,10 @@ YAPF follows a distinctive methodology, originating from the 'clang-format' tool
 
 <details>
 <summary>Show Deprecated</summary>
+
+- **CodeDepends** :warning: — Static Code Analysis for R.
+
+
 
 - **cyclocomp** :warning: — Quantifies the cyclomatic complexity of R functions / expressions.
 
@@ -3053,6 +3055,8 @@ but with the following improvements:
 
 - [Oversecured](https://oversecured.com) :copyright: — Enterprise vulnerability scanner for Android and iOS apps. It allows app owners and developers to secure each new version of a mobile app by integrating Oversecured into the development process.
 
+- [qark](https://github.com/linkedin/qark) — Tool to look for several security related Android application vulnerabilities.
+
 - [redex](https://fbredex.com) — Redex provides a framework for reading, writing, and analyzing .dex files, and a set of optimization passes  that use this framework to improve the bytecode. An APK optimized by Redex should be smaller and faster.
 
 
@@ -3069,10 +3073,6 @@ but with the following improvements:
 
 
 - **paprika** :warning: — A toolkit to detect some code smells in analyzed Android applications.
-
-
-
-- **qark** :warning: — Tool to look for several security related Android application vulnerabilities.
 
 </details>
 
