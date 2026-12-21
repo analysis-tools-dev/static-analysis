@@ -144,7 +144,7 @@ jobs:
       - name: Post or update PR comment
         if: steps.current.outputs.ready == 'true'
         id: comment
-        uses: marocchino/sticky-pull-request-comment@ce9fea08e4be7d9049893dc16adce10d344b6b2c # v4.0.0
+        uses: marocchino/sticky-pull-request-comment@c3e6139e1aa911ef0265c0fbefdcf036f68acdfe # v4.0.2
         with:
           number: ${{ env.PR_NUMBER }}
           path: ${{ runner.temp }}/pr-check/comment.md
