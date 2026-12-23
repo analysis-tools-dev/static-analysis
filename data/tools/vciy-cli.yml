@@ -1,0 +1,20 @@
+name: vciy-cli
+categories:
+  - linter
+tags:
+  - security
+  - container
+  - golang
+  - nodejs
+  - python
+  - rust
+license: Apache-2.0 License
+types:
+  - cli
+source: 'https://github.com/VoxellInc/vciy-cli'
+homepage: 'https://vciy.com/verify'
+description: >
+  Zero-dependency CLI and Go client that checks lockfiles, Trivy/Grype/SARIF
+  reports, and OpenVEX/CycloneDX documents against published CVE version ranges
+  and CISA Known Exploited Vulnerabilities (KEV), emitting OTLP gauges and
+  fail-closed .trivyignore.yaml files backed by dated vciy.com receipts.
