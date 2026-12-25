@@ -2091,6 +2091,8 @@ orchestration to ensure zero breaking changes. Specialized for React, Next.js, a
 
 - [relint](https://github.com/codingjoe/relint) — A static file linter that allows you to write custom rules using regular expressions (RegEx).
 
+- [RepoMap](https://github.com/Kevfied/repomap) — Turns any codebase into a single self-contained interactive HTML dependency atlas. Resolves imports across Python, TypeScript/JavaScript, Rust, Go, C/C++, Java and CSS into a real dependency graph; detects dead code, import cycles (SCC), git-churn hotspots and per-file LLM token costs. One Python file, zero dependencies, fully offline.
+
 - [Repowise](https://www.repowise.dev) — Deterministic, zero-LLM code-health analysis. Scores every file 1-10 for defect risk, maintainability, and performance from 25 markers: McCabe complexity, LCOM4 cohesion, god classes, Rabin-Karp clone detection, change entropy, and untested hotspots. Adds a dependency graph, dead-code detection, git-history signals (churn, ownership, co-change), and concrete graph-aware refactoring plans. Ships as a CLI, an MCP server, and a VS Code extension across 15 languages.
 
 - [ReSharper](https://www.jetbrains.com/resharper) :copyright: — Extends Visual Studio with on-the-fly code inspections for C#, VB.NET, ASP.NET, JavaScript, TypeScript and other technologies.
