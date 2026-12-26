@@ -14325,6 +14325,34 @@
     ],
     "wrapper": null
   },
+  "oxlint": {
+    "name": "Oxlint",
+    "categories": [
+      "linter"
+    ],
+    "languages": [
+      "javascript",
+      "typescript"
+    ],
+    "other": [],
+    "licenses": [
+      "MIT License"
+    ],
+    "types": [
+      "cli"
+    ],
+    "homepage": "https://oxc.rs/docs/guide/usage/linter",
+    "source": "https://github.com/oxc-project/oxc",
+    "pricing": null,
+    "plans": null,
+    "description": "A high-performance linter for JavaScript and TypeScript built on the Oxc compiler stack. It is 50 to 100 times faster than ESLint and includes more than 885 rules covering ESLint core, TypeScript, React, Jest and other popular plugins, with useful defaults and no configuration required.",
+    "discussion": null,
+    "deprecated": null,
+    "resources": null,
+    "reviews": null,
+    "demos": null,
+    "wrapper": null
+  },
   "pa11y": {
     "name": "Pa11y",
     "categories": [
