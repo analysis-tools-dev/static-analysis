@@ -1,0 +1,25 @@
+name: Sighthound
+categories:
+  - linter
+tags:
+  - ci
+  - csharp
+  - go
+  - html
+  - java
+  - javascript
+  - php
+  - python
+  - ruby
+  - security
+  - typescript
+license: MIT
+types:
+  - cli
+source: 'https://github.com/Corgea/Sighthound'
+homepage: 'https://corgea.com/sighthound'
+description: >-
+  Tree-sitter based static vulnerability scanner with pattern matching and
+  taint-flow analysis. Ships bundled security rules for Python, JavaScript,
+  TypeScript, Java, PHP, C#, Go, Ruby, ObjectScript and HTML templates, loads
+  custom rules from a folder, and outputs findings as text, JSON, CSV or SARIF.
