@@ -2111,6 +2111,8 @@ orchestration to ensure zero breaking changes. Specialized for React, Next.js, a
 
 - [Semgrep Supply Chain](https://semgrep.dev/products/semgrep-supply-chain) :copyright: — Quickly find and remediate high-priority security issues.  Semgrep Supply Chain prioritizes the 2% of vulnerabilities that are reachable from your code.
 
+- [Sighthound](https://corgea.com/sighthound) — Tree-sitter based static vulnerability scanner with pattern matching and taint-flow analysis. Ships bundled security rules for Python, JavaScript, TypeScript, Java, PHP, C#, Go, Ruby, ObjectScript and HTML templates, loads custom rules from a folder, and outputs findings as text, JSON, CSV or SARIF.
+
 - [Sigrid](https://www.softwareimprovementgroup.com/solutions/sigrid-software-assurance-platform/) :copyright: — Sigrid helps you to improve your software by measuring your system's code quality,  and then compares the results against a benchmark of thousands of industry systems to give you concrete advice on areas where you can improve.
 
 - [Similarity Tester](https://dickgrune.com/Programs/similarity_tester/) — A tool that finds similarities between or within files to support you encountering DRY principle violations.

@@ -19608,6 +19608,44 @@
     "demos": null,
     "wrapper": null
   },
+  "sighthound": {
+    "name": "Sighthound",
+    "categories": [
+      "linter"
+    ],
+    "languages": [
+      "csharp",
+      "go",
+      "java",
+      "javascript",
+      "php",
+      "python",
+      "ruby",
+      "typescript"
+    ],
+    "other": [
+      "ci",
+      "html",
+      "security"
+    ],
+    "licenses": [
+      "MIT"
+    ],
+    "types": [
+      "cli"
+    ],
+    "homepage": "https://corgea.com/sighthound",
+    "source": "https://github.com/Corgea/Sighthound",
+    "pricing": null,
+    "plans": null,
+    "description": "Tree-sitter based static vulnerability scanner with pattern matching and taint-flow analysis. Ships bundled security rules for Python, JavaScript, TypeScript, Java, PHP, C#, Go, Ruby, ObjectScript and HTML templates, loads custom rules from a folder, and outputs findings as text, JSON, CSV or SARIF.",
+    "discussion": null,
+    "deprecated": null,
+    "resources": null,
+    "reviews": null,
+    "demos": null,
+    "wrapper": null
+  },
   "sigrid": {
     "name": "Sigrid",
     "categories": [
