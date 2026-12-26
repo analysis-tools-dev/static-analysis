@@ -1,0 +1,16 @@
+name: Oxlint
+categories:
+  - linter
+tags:
+  - javascript
+  - typescript
+license: MIT License
+types:
+  - cli
+source: "https://github.com/oxc-project/oxc"
+homepage: "https://oxc.rs/docs/guide/usage/linter"
+description: >-
+  A high-performance linter for JavaScript and TypeScript built on the Oxc
+  compiler stack. It is 50 to 100 times faster than ESLint and includes more
+  than 885 rules covering ESLint core, TypeScript, React, Jest and other
+  popular plugins, with useful defaults and no configuration required.
