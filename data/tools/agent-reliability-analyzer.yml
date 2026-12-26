@@ -1,0 +1,24 @@
+name: Agent Reliability Analyzer
+categories:
+  - linter
+tags:
+  - javascript
+  - json
+  - markdown
+  - python
+  - security
+  - skill
+  - typescript
+license: Apache-2.0
+types:
+  - cli
+source: 'https://github.com/trustabl/agent-reliability-analyzer'
+homepage: 'https://www.trustabl.ai/products/'
+description: >-
+  Deterministic scanner for AI agent and MCP server code. Judges tool
+  definitions, agent declarations, Claude Code subagents, skills and plugin
+  manifests across nine agent SDKs, including the Claude Agent SDK, OpenAI
+  Agents SDK, Google ADK and LangChain. Flags untyped tool parameters, missing
+  timeouts and retries, absent guardrails, unbounded agent loops and tool
+  grants wider than the declared role, scoring each surface separately. Human,
+  JSON or SARIF output; scanning invokes no model.
