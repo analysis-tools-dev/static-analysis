@@ -1,0 +1,14 @@
+name: droast
+categories:
+  - linter
+tags:
+  - container
+  - dockerfile
+  - security
+  - supply-chain
+license: MIT
+types:
+  - cli
+source: 'https://github.com/immanuwell/dockerfile-roast'
+homepage: 'https://github.com/immanuwell/dockerfile-roast'
+description: Dockerfile linter with 102 rules, CVE scanning (Trivy/Grype), EOL detection, CISA KEV cross-reference, cosign signature verification, and supply-chain checks.
