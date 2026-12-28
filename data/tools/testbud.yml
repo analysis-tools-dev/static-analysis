@@ -1,0 +1,21 @@
+name: testbud
+categories:
+  - linter
+tags:
+  - configfile
+  - markdown
+  - skill
+  - yaml
+  - json
+  - ci
+license: MIT License
+types:
+  - cli
+source: 'https://github.com/zernie/testbud'
+homepage: 'https://testbud.dev'
+description: >-
+  Like ESLint for your Claude Code setup: checks CLAUDE.md, skills, subagents and
+  hooks. Finds subagents asking for tools that don't exist, skills that look the
+  same, hooks that point at missing scripts, and agents that can leak your secrets.
+  Runs in CI with a GitHub Action, without calling a model. It can also test that a
+  hook blocks what it should and that a skill fires.
