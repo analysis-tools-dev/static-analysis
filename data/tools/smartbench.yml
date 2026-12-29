@@ -1,0 +1,17 @@
+name: SmartBench
+categories:
+  - linter
+tags:
+  - go
+  - python
+  - javascript
+  - uses-llm
+license: MIT
+types:
+  - cli
+source: 'https://github.com/xianyu-sheng/SmartBench'
+homepage: 'https://github.com/xianyu-sheng/SmartBench'
+description: >-
+  SmartBench checks source code for resource lifecycle, concurrency, and error
+  handling defects. It uses deterministic static analysis and can check optional
+  LLM suggestions against source evidence. It exports JSON and SARIF reports.
