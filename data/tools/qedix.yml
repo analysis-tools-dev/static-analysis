@@ -1,0 +1,44 @@
+name: Qedix
+categories:
+  - linter
+tags:
+  - ai-generated-code
+  - ci
+  - csharp
+  - dockerfile
+  - elixir
+  - go
+  - java
+  - javascript
+  - kotlin
+  - nodejs
+  - php
+  - python
+  - ruby
+  - rust
+  - security
+  - shell
+  - swift
+  - terraform
+  - typescript
+  - yaml
+license: proprietary
+types:
+  - service
+homepage: 'https://qedix.qohere.ai'
+plans:
+  free: true
+  oss: true
+description: >-
+  Automated GitHub pull-request security analyzer for human and AI-authored code across
+  12+ languages (TypeScript, JavaScript, Python, Go, Java, Kotlin, C#, Rust, PHP, Ruby,
+  Swift, Elixir, IaC, and MCP servers). Catches broken access control, auth bypasses,
+  SQLi, RCE, SSRF, and secrets before merge with 0.77% clean-PR false positives across
+  1,477 real-world PRs, 1-click GitHub fix suggestions, and zero source code retention.
+resources:
+  - title: Benchmarks across 1,477 PRs & 56 OWASP classes
+    url: https://qedix.qohere.ai/benchmarks
+  - title: Public Open-Source Security Advisories (60+ credited repos)
+    url: https://qedix.qohere.ai/advisories
+  - title: Sample Pull-Request Security Report
+    url: https://qedix.qohere.ai/docs/sample-report
