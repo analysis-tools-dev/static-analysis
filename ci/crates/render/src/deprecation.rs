@@ -81,8 +81,18 @@ fn deprecation_marker(today: NaiveDate, last_commit: DateTime<Utc>) -> Option<bo
         .then_some(true)
 }
 
+/// Returns the repository whose activity decides the entry's marker, if any.
+/// A marker already set in the tool's YAML takes precedence over commit dates.
+const fn repo_to_check(entry: &Entry) -> Option<&GithubRepo> {
+    match &entry.source {
+        Some(ToolSource::Github(repo)) if entry.deprecated.is_none() => Some(repo),
+        _ => None,
+    }
+}
+
 /// Refreshes deprecation markers using each GitHub repository's latest commit.
 ///
+/// Explicit markers are kept as they are.
 /// Unavailable repositories and failed requests leave their markers unchanged.
 /// Request failures are reported to stderr without stopping subsequent checks.
 ///
@@ -93,7 +103,7 @@ pub async fn check_deprecated(token: &str, entries: &mut [Entry]) -> Result<()> 
     let client = GithubClient::new(token)?;
 
     for entry in entries {
-        let Some(ToolSource::Github(repo)) = &entry.source else {
+        let Some(repo) = repo_to_check(entry) else {
             continue;
         };
         let last_commit = match client.latest_commit_date(repo).await {
@@ -114,6 +124,19 @@ pub async fn check_deprecated(token: &str, entries: &mut [Entry]) -> Result<()> 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn explicit_markers_are_not_refreshed_from_commit_dates() -> Result<()> {
+        let mut entry: Entry = serde_json::from_str(
+            r#"{"name":"Example","categories":["linter"],"tags":[{"name":"Rust","value":"rust","tag_type":"language"}],"license":"MIT","types":[],"homepage":"https://example.com","source":"https://github.com/owner/repo","description":"Example"}"#,
+        )?;
+        assert!(repo_to_check(&entry).is_some());
+        for explicit in [true, false] {
+            entry.deprecated = Some(explicit);
+            assert!(repo_to_check(&entry).is_none(), "{explicit}");
+        }
+        Ok(())
+    }
 
     #[test]
     fn parses_github_author_date_not_committer_date() -> Result<()> {
