@@ -45,7 +45,11 @@ fn read_entries<T: DeserializeOwned>(path: &Path) -> Result<Vec<T>> {
         .map(|entry| entry.map(|entry| entry.path()))
         .collect::<io::Result<Vec<_>>>()
         .with_context(|| format!("Cannot list {}", path.display()))?;
-    files.retain(|path| path.extension().is_some_and(|extension| extension == "yml"));
+    // Same extensions as pr-check, so a checked entry is never left out.
+    files.retain(|path| {
+        path.extension()
+            .is_some_and(|extension| extension == "yml" || extension == "yaml")
+    });
 
     files
         .iter()
@@ -195,6 +199,24 @@ mod tests {
         let mut tool: Entry = serde_json::from_str(fixture)?;
         apply_deprecation_cache(std::slice::from_mut(&mut tool), &BTreeMap::new());
         assert_eq!(tool.deprecated, None);
+        Ok(())
+    }
+
+    #[test]
+    fn reads_both_yaml_extensions() -> Result<()> {
+        let dir = env::temp_dir().join(format!("render-extensions-{}", std::process::id()));
+        fs::create_dir_all(&dir)?;
+        for file in ["a.yml", "b.yaml", "c.txt"] {
+            fs::write(
+                dir.join(file),
+                format!("name: {file}\nhomepage: https://example.com\ndescription: Example\n"),
+            )?;
+        }
+        let collections = read_entries::<Collection>(&dir);
+        fs::remove_dir_all(&dir)?;
+        let mut names: Vec<_> = collections?.into_iter().map(|c| c.name).collect();
+        names.sort();
+        assert_eq!(names, ["a.yml", "b.yaml"]);
         Ok(())
     }
 
